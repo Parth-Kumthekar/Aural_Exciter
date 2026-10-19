@@ -82,7 +82,7 @@ def compare_plot(y, title, fig_name, marks):
 # For 5cm audio file
 compare_plot(v1, "Version 1: tune 800 Hz, all harmonics", "5cm_version1.svg",
         [(1000, 6000, "mid frequency range for ear sensitivity", "red"),])
-compare_plot(v2, "Version 2: tune 900 Hz, harmonics 700-2000 Hz", "5cm_version2.svg",
+compare_plot(v2, "Version 2: tune 900 Hz, harmonics 5000-7000 Hz", "5cm_version2.svg",
         [(5000, 7000, "added harmonics\n", "green")])
 t = np.arange(N) / fs1
 plt.figure(figsize=(8, 3))

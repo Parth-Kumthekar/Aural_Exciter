@@ -13,7 +13,7 @@ f = np.arange(N // 2 + 1) * fs1 / N   # frequency of each rfft bin
 # Tune these values to compare exciter settings for 5cm
 LOW_CUT_HZ = 100
 HIGH_CUT_HZ = 7000
-V1_TUNE_HZ, V1_DRIVE, V1_MIX = 800, 5, 0.3
+V1_TUNE_HZ, V1_DRIVE, V1_MIX = 800, 3, 0.7
 V2_TUNE_HZ, V2_DRIVE, V2_MIX = 900, 5, 0.3
 V2_HARMONIC_BAND = (5000, 7000)
 

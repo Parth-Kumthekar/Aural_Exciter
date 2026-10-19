@@ -29,9 +29,9 @@ The current script is intended to save these PDF figures:
 
 | Graph | Description |
 |---|---|
-| `5cm_version1.pdf` | Frequency-spectrum comparison of the original and Version 1. |
-| `5cm_version2.pdf` | Frequency-spectrum comparison of the original and Version 2. |
-| `5cm_fig_time.pdf` | Time-domain comparison of the original and selected processed output. |
+| `5cm_version1.svg` | Frequency-spectrum comparison of the original and Version 1. |
+| `5cm_version2.svg` | Frequency-spectrum comparison of the original and Version 2. |
+| `5cm_fig_time.svg` | Time-domain comparison of the original and selected processed output. |
 
 Check the script and generated files to confirm that the filenames match and each plot shows the intended signals. For the report, annotate the important frequency regions and explain what each comparison demonstrates.
 
@@ -67,8 +67,8 @@ These variables are grouped near the top of `auralexciter.py` so settings can be
 LOW_CUT_HZ = 100
 HIGH_CUT_HZ = 7000
 V1_TUNE_HZ, V1_DRIVE, V1_MIX = 800, 5, 0.3
-V2_TUNE_HZ, V2_DRIVE, V2_MIX = 900, 1.6, 0.015
-V2_HARMONIC_BAND = (700, 2000)
+V2_TUNE_HZ, V2_DRIVE, V2_MIX = 900, 5, 0.3
+V2_HARMONIC_BAND = (5000, 7000)
 ```
 
 | Variable | Current value | Purpose |
@@ -172,9 +172,9 @@ Version 2 uses lower drive and mix settings and retains a specified band after n
 | Parameter | Value |
 |---|---:|
 | Tune | 900 Hz |
-| Drive | 1.6 |
-| Mix | 0.015 |
-| Harmonic band | 700–2000 Hz |
+| Drive | 5 |
+| Mix | 0.3 |
+| Harmonic band | 5000-7000 Hz |
 
 Expected behaviour:
 
@@ -199,9 +199,9 @@ The following results were measured with an earlier Version 2 mix setting of `0.
 
 | Signal | RMS measure | Band-power measure |
 |---|---:|---:|
-| Original | −19.4 dB | 84.4 dB (700–2000 Hz) |
-| Version 1 | −18.5 dB | 89.3 dB (700–2000 Hz) |
-| Version 2 | −19.5 dB | 84.5 dB (700–2000 Hz) |
+| Original | −19.4 dB | 69.8 dB (5000–7000 Hz) |
+| Version 1 | −18.5 dB | 77.5 dB (5000–7000 Hz) |
+| Version 2 | −19.5 dB | 80.2 dB (5000–7000 Hz) |
 
 The RMS values were calculated from the waveform's standard deviation. The band-power values were calculated by summing squared FFT magnitudes in the stated band. These are comparative measures from the same analysis method, not calibrated sound-pressure levels. The earlier measurements show that Version 2 made very little difference to total power in its selected band, so further tuning should be guided by both listening and the spectrum rather than assuming that a larger measured level is always better.
 
@@ -212,11 +212,11 @@ Change one parameter at a time so the effect of each change can be evaluated.
 | Iteration | Tune (Hz) | Drive | Mix | Harmonic band (Hz) | Listening and spectrum observations |
 |---|---:|---:|---:|---|---|
 | Baseline — Version 1 | 800 | 5 | 0.3 | No post-generation selection | |
-| Baseline — Version 2 | 900 | 1.6 | 0.015 | 700–2000 | |
-| Test A — mix | 900 | 1.6 | 0.020 | 700–2000 | |
-| Test B — mix | 900 | 1.6 | 0.025 | 700–2000 | |
-| Test C — drive | 900 | 1.2 | 0.020 | 700–2000 | |
-| Test D — tune | 1200 | 1.2 | 0.020 | 700–2000 | |
+| Baseline — Version 2 | 900 | 1.6 | 0.015 | 5000–7000 | |
+| Test A — mix | 900 | 1.6 | 0.020 | 5000–7000 | |
+| Test B — mix | 900 | 1.6 | 0.025 | 5000–7000 | |
+| Test C — drive | 900 | 1.2 | 0.020 | 5000–7000 | |
+| Test D — tune | 1200 | 1.2 | 0.020 | 5000–7000  | |
 
 These are proposed experiments, not established results. Record what you actually hear and measure for each output. If a whine or hiss becomes more noticeable, reduce the mix first and investigate whether the noise is already present in the original signal.
 
